@@ -1,7 +1,8 @@
 // Price constants
 const PRICES = {
-    ESPRESSO: 2.00, // per shot
-    MILK: 0.25      // per 100ml
+    ESPRESSO: 2.00,          // per shot
+    MILK: 0.25,              // per 100ml
+    NON_DAIRY_SURCHARGE: 0.50
 };
 
 // Conversion constants
@@ -9,16 +10,12 @@ const CONVERSION = {
     OZ_TO_ML: 29.5735
 };
 
-export function calculateLattePrice(espressoShots, milkMl) {
-    // Convert milk from ml to 100ml units for pricing
+export function calculateLattePrice(espressoShots, milkMl, isNonDairy = false) {
     const milkUnits = milkMl / 100;
-    
-    // Calculate costs
     const espressoCost = espressoShots * PRICES.ESPRESSO;
     const milkCost = milkUnits * PRICES.MILK;
-
-    // Calculate and return total
-    return espressoCost + milkCost;
+    const surcharge = isNonDairy ? PRICES.NON_DAIRY_SURCHARGE : 0;
+    return espressoCost + milkCost + surcharge;
 }
 
 // Helper function to convert ounces to milliliters
