@@ -24,17 +24,9 @@
                 <div class="flex items-center justify-between">
                     <label for="milk" class="text-gray-700">Milk (ml):</label>
                     <div class="flex items-center space-x-2">
-                        <input type="number" id="milk" min="0" value="240" step="10"
+                        <input type="number" id="milk" min="0" value="240" step="10" 
                                class="w-20 px-3 py-2 border rounded-md">
                         <span class="text-gray-600">$0.25 per 100ml</span>
-                    </div>
-                </div>
-
-                <div class="flex items-center justify-between">
-                    <label for="nonDairy" class="text-gray-700">Non-dairy milk:</label>
-                    <div class="flex items-center space-x-2">
-                        <input type="checkbox" id="nonDairy" class="w-5 h-5">
-                        <span class="text-gray-600">+$0.50 surcharge</span>
                     </div>
                 </div>
             </div>
@@ -52,12 +44,14 @@
         import { calculateLattePrice } from './calculator.js';
 
         window.calculateTotal = function() {
+            // Get input values
             const espressoShots = parseFloat(document.getElementById('espresso').value);
             const milkMl = parseFloat(document.getElementById('milk').value);
-            const isNonDairy = document.getElementById('nonDairy').checked;
 
-            const total = calculateLattePrice(espressoShots, milkMl, isNonDairy);
+            // Calculate total
+            const total = calculateLattePrice(espressoShots, milkMl);
 
+            // Display result
             document.getElementById('total').textContent = `Total Price: $${total.toFixed(2)}`;
         };
 
